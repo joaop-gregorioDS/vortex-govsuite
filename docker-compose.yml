@@ -1,0 +1,63 @@
+name: vortex-gov-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vortex_gov
+      POSTGRES_USER: vortex
+      POSTGRES_PASSWORD: vortex_dev_pwd
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vortex -d vortex_gov"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=vortex_gov;Username=vortex;Password=vortex_dev_pwd
+      Jwt__Key: VORTEX_GOVSUITE_DEV_SECRET_KEY_CHANGE_IN_PRODUCTION_32CHARS_MIN!
+      Jwt__Issuer: Vortex.GovSuite.Api
+      Jwt__Audience: Vortex.GovSuite.Web
+      Cors__AllowedOrigins__0: http://localhost:4200
+      Cors__AllowedOrigins__1: http://localhost:8080
+    ports:
+      - "5000:8080"
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    profiles: ["tools"]
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@vortex.local
+      PGADMIN_DEFAULT_PASSWORD: vortex_dev_pwd
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata_dev:

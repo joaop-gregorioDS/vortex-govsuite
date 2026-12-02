@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vortex.Gov.Almoxarifado/Vortex.Gov.Almoxarifado.csproj" />
+    <Project Path="src/Vortex.Gov.Api/Vortex.Gov.Api.csproj" />
+    <Project Path="src/Vortex.Gov.Cadastros/Vortex.Gov.Cadastros.csproj" />
+    <Project Path="src/Vortex.Gov.Contabilidade/Vortex.Gov.Contabilidade.csproj" />
+    <Project Path="src/Vortex.Gov.Identity/Vortex.Gov.Identity.csproj" />
+    <Project Path="src/Vortex.Gov.Licitacoes/Vortex.Gov.Licitacoes.csproj" />
+    <Project Path="src/Vortex.Gov.Patrimonio/Vortex.Gov.Patrimonio.csproj" />
+    <Project Path="src/Vortex.Gov.Persistence/Vortex.Gov.Persistence.csproj" />
+    <Project Path="src/Vortex.Gov.SharedKernel/Vortex.Gov.SharedKernel.csproj" />
+    <Project Path="src/Vortex.Gov.Transparencia/Vortex.Gov.Transparencia.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vortex.Gov.Tests/Vortex.Gov.Tests.csproj" />
+  </Folder>
+</Solution>

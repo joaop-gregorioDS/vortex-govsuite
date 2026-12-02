@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.5">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Scalar.AspNetCore" Version="2.1.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vortex.Gov.SharedKernel\Vortex.Gov.SharedKernel.csproj" />
+    <ProjectReference Include="..\Vortex.Gov.Identity\Vortex.Gov.Identity.csproj" />
+    <ProjectReference Include="..\Vortex.Gov.Cadastros\Vortex.Gov.Cadastros.csproj" />
+    <ProjectReference Include="..\Vortex.Gov.Contabilidade\Vortex.Gov.Contabilidade.csproj" />
+    <ProjectReference Include="..\Vortex.Gov.Licitacoes\Vortex.Gov.Licitacoes.csproj" />
+    <ProjectReference Include="..\Vortex.Gov.Almoxarifado\Vortex.Gov.Almoxarifado.csproj" />
+    <ProjectReference Include="..\Vortex.Gov.Patrimonio\Vortex.Gov.Patrimonio.csproj" />
+    <ProjectReference Include="..\Vortex.Gov.Transparencia\Vortex.Gov.Transparencia.csproj" />
+    <ProjectReference Include="..\Vortex.Gov.Persistence\Vortex.Gov.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

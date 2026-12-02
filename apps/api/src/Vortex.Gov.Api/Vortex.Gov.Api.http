@@ -1,0 +1,6 @@
+@Vortex.Gov.Api_HostAddress = http://localhost:5247
+
+GET {{Vortex.Gov.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
