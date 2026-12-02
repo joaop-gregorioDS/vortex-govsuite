@@ -3,6 +3,7 @@ name: vortex-gov-prod
 services:
   postgres:
     image: postgres:17-alpine
+    container_name: vortex-gov-prod-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-vortex_gov}
@@ -15,11 +16,14 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
+    networks:
+      - default
 
   api:
     build:
       context: ../apps/api
       dockerfile: Dockerfile
+    container_name: vortex-gov-prod-api
     restart: unless-stopped
     depends_on:
       postgres:
@@ -30,18 +34,25 @@ services:
       Jwt__Key: ${JWT_KEY:?Defina JWT_KEY com pelo menos 32 caracteres no deploy/.env}
       Jwt__Issuer: Vortex.GovSuite.Api
       Jwt__Audience: Vortex.GovSuite.Web
-      Cors__AllowedOrigins__0: ${PUBLIC_URL:-http://localhost:8081}
+      Cors__AllowedOrigins__0: ${PUBLIC_URL:-https://labs-pacajus.vortexsoftware.tech}
+      Cors__AllowedOrigins__1: http://localhost:8081
+    networks:
+      - default
 
   web:
     build:
       context: ../apps/web
       dockerfile: Dockerfile
+    container_name: vortex-gov-prod-web
     restart: unless-stopped
     depends_on:
       - api
+    networks:
+      - default
 
   caddy:
     image: caddy:2-alpine
+    container_name: vortex-gov-caddy
     restart: unless-stopped
     ports:
       - "${HTTP_PORT:-8081}:80"
@@ -52,25 +63,26 @@ services:
     depends_on:
       - web
       - api
+    networks:
+      - default
+      - tunnel_net
 
   uptime-kuma:
     image: louislam/uptime-kuma:1
+    container_name: vortex-gov-uptime-kuma
     profiles: ["ops"]
     restart: unless-stopped
     ports:
       - "3001:3001"
     volumes:
       - kuma_data:/app/data
+    networks:
+      - default
 
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    profiles: ["tunnel"]
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run
-    environment:
-      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
-    depends_on:
-      - caddy
+networks:
+  default:
+  tunnel_net:
+    external: true
 
 volumes:
   pgdata_prod:

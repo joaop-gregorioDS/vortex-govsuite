@@ -16,10 +16,11 @@ docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --
   ```bash
   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env --profile ops up -d
   ```
-- Para expor publicamente via Cloudflare Tunnel (sem abrir portas no roteador):
-  ```bash
-  docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env --profile tunnel up -d
-  ```
+- Para expor publicamente via o **Cloudflare Tunnel já existente (`cloudflared-tunnel` na rede `tunnel_net`)**:
+  - No painel da Cloudflare Zero Trust → *Tunnels* → *Public Hostname*, adicione a rota:
+    - **Subdomínio / Domínio:** `labs-pacajus.vortexsoftware.tech`
+    - **Service:** `HTTP` → `vortex-gov-caddy:80`
+  - O container `vortex-gov-caddy` já está conectado à rede externa `tunnel_net` e à rede interna `vortex-gov-prod_default`.
 
 ## 2. Backup diário do PostgreSQL
 
