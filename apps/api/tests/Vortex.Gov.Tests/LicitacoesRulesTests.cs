@@ -16,9 +16,9 @@ public class LicitacoesRulesTests
     [Fact]
     public void JulgarPropostas_Pregao_DeveDetectarEmpateFictoMeEppAte5PorCento()
     {
-        var grande = new Credor { Documento = "60701190000104", RazaoSocial = "Grande S/A", Porte = PorteEmpresa.Demais };
+        var grande = new Credor { Documento = "00000003000125", RazaoSocial = "Grande S/A", Porte = PorteEmpresa.Demais };
         var epp = new Credor { Documento = "11222333000181", RazaoSocial = "Vortex EPP", Porte = PorteEmpresa.Epp };
-        var meFora = new Credor { Documento = "45997418000153", RazaoSocial = "Outra ME", Porte = PorteEmpresa.Me };
+        var meFora = new Credor { Documento = "00000002000180", RazaoSocial = "Outra ME", Porte = PorteEmpresa.Me };
 
         var propostas = new List<PropostaLicitante>
         {
@@ -39,7 +39,7 @@ public class LicitacoesRulesTests
     {
         var proc = new ProcessoLicitatorio
         {
-            NumeroProcesso = "PE 057/2026",
+            NumeroProcesso = "PE 012/2026",
             Objeto = "Sistema",
             Status = StatusProcessoLicitatorio.Homologado,
             ValorHomologadoTotal = 110_000m,

@@ -39,7 +39,7 @@ interface NavItem {
           <div class="brand-mark">V</div>
           <div>
             <div class="brand-name">Vortex GovSuite</div>
-            <div class="brand-sub">Pacajus/CE • Exercício 2026</div>
+            <div class="brand-sub">Município Exemplo/CE • Exercício 2026</div>
           </div>
         </div>
 
@@ -100,8 +100,8 @@ interface NavItem {
             <mat-icon>menu</mat-icon>
           </button>
 
-          <span class="toolbar-title">Prefeitura Municipal de Pacajus/CE</span>
-          <span class="badge warn demo-pill">PoC • Dados Fictícios</span>
+          <span class="toolbar-title">Prefeitura do Município Exemplo/CE</span>
+          <span class="badge warn demo-pill">Demonstração somente leitura • Dados fictícios</span>
 
           <span class="spacer"></span>
 
@@ -150,7 +150,7 @@ interface NavItem {
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #005cbb 0%, #00a5cf 100%);
+      background: var(--vortex-gradient);
       color: #fff;
       font-weight: 800;
       font-size: 1.2rem;

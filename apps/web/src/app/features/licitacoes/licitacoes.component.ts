@@ -187,7 +187,7 @@ import {
           } @empty {
             <mat-card class="proc-card">
               <p class="muted">
-                Nenhum contrato firmado ainda. Homologue o processo <strong>PE 057/2026</strong> na aba anterior e clique em <strong>Gerar Contrato</strong>.
+                Nenhum contrato firmado ainda. Homologue o processo <strong>PE 012/2026</strong> na aba anterior e clique em <strong>Gerar Contrato</strong>.
               </p>
             </mat-card>
           }
@@ -389,8 +389,8 @@ export class LicitacoesComponent implements OnInit {
         vigenciaInicio: this.hoje,
         vigenciaFim: '2027-12-01',
         valorOriginal: p.saldoAContratar,
-        fiscalNome: 'Denise Moreira Bezerra',
-        fiscalPortaria: 'Portaria nº 266/2026',
+        fiscalNome: 'Sandra Lopes (Demo)',
+        fiscalPortaria: 'Portaria nº 010/2026',
       })
       .subscribe({
         next: () => {
@@ -427,7 +427,7 @@ export class LicitacoesComponent implements OnInit {
         dataEmissao: this.hoje,
         valor,
         descricaoItens: 'Disponibilização mensal de licenças dos 5 módulos do Vortex GovSuite',
-        localEntrega: 'Sede da Prefeitura Municipal de Pacajus/CE',
+        localEntrega: 'Sede da Prefeitura do Município Exemplo/CE',
       })
       .subscribe({
         next: () => {

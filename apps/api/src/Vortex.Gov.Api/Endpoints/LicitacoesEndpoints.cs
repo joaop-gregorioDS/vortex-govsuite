@@ -271,7 +271,7 @@ public static class LicitacoesEndpoints
             return Results.Ok(new
             {
                 padrao = "PNCP-API-v1 (Simulado)",
-                cnpjOrgao = entidade?.Cnpj ?? "07384407000109",
+                cnpjOrgao = entidade?.Cnpj ?? "00000001000136",
                 codigoUnidadeCompradora = "1701",
                 anoCompra = p.Exercicio,
                 numeroCompra = p.NumeroProcesso,

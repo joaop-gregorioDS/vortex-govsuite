@@ -5,13 +5,22 @@ html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$cyan-palette,
+        primary: mat.$rose-palette,
+        tertiary: mat.$magenta-palette,
       ),
-      typography: Inter,
+      typography: Montserrat,
       density: 0,
     )
   );
+
+  // Paleta Vortex (a mesma do Hub Moradia e do Vortex Saúde)
+  --vortex-gradient: linear-gradient(135deg, #f0506e 0%, #cc0033 55%, #a8156d 100%);
+  --mat-sys-primary: light-dark(#cc0033, #ffb3b8);
+}
+
+button.mat-mdc-unelevated-button:not([disabled]) {
+  background: var(--vortex-gradient);
+  color: #fff;
 }
 
 html.dark-theme {
@@ -26,7 +35,7 @@ html,
 body {
   height: 100%;
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
 }

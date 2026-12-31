@@ -271,8 +271,8 @@ public static class PatrimonioEndpoints
             return Results.Ok(new
             {
                 titulo = "TERMO DE GUARDA E RESPONSABILIDADE PATRIMONIAL",
-                entidade = entidade?.RazaoSocial ?? "PREFEITURA MUNICIPAL DE PACAJUS",
-                cnpj = entidade?.Cnpj ?? "07384407000109",
+                entidade = entidade?.RazaoSocial ?? "PREFEITURA DO MUNICIPIO EXEMPLO",
+                cnpj = entidade?.Cnpj ?? "00000001000136",
                 emitidoEm = DateTimeOffset.UtcNow,
                 tombamento = bem.NumeroTombamento,
                 descricao = bem.Descricao,

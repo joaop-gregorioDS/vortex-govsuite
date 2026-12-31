@@ -21,10 +21,12 @@ test "$BAD_STATUS" = "400"
 TOKEN=$(curl -fsS -X POST "$BASE_URL/api/auth/login" \
   -H "Content-Type: application/json" \
   -d '{"cpf":"529.982.247-25","password":"Vortex@2026"}' \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); print(json.dumps({'mfaToken': d['mfaToken'], 'code': d['demoCode']}))" \
+  | curl -fsS -X POST "$BASE_URL/api/auth/mfa" -H "Content-Type: application/json" -d @- \
   | python3 -c "import sys,json; print(json.load(sys.stdin)['accessToken'])")
 echo "  OK: CPF inválido bloqueado (400) e Admin autenticado."
 
-echo "[2/7] Licitações (PE 057/2026 -> ME/EPP -> Homologação -> PNCP -> Contrato -> Empenho Automático)"
+echo "[2/7] Licitações (PE 012/2026 -> ME/EPP -> Homologação -> PNCP -> Contrato -> Empenho Automático)"
 PROC_ID=$(curl -fsS "$BASE_URL/api/licitacoes/processos" -H "Authorization: Bearer $TOKEN" \
   | python3 -c "import sys,json; print(json.load(sys.stdin)[0]['id'])")
 
@@ -93,7 +95,7 @@ curl -fsS -X POST "$BASE_URL/api/almoxarifado/entradas" \
 
 curl -fsS -X POST "$BASE_URL/api/almoxarifado/requisicoes" \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d "{\"materialId\":\"$MAT_ID\",\"dataMovimento\":\"$TODAY\",\"quantidade\":5,\"centroCusto\":\"SEAF Pacajus\"}" >/dev/null
+  -d "{\"materialId\":\"$MAT_ID\",\"dataMovimento\":\"$TODAY\",\"quantidade\":5,\"centroCusto\":\"SEAF\"}" >/dev/null
 
 curl -fsS "$BASE_URL/api/almoxarifado/relatorios/curva-abc" -H "Authorization: Bearer $TOKEN" \
   | python3 -c "import sys,json; assert len(json.load(sys.stdin)) >= 5"

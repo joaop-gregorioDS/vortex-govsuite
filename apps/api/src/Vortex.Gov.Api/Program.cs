@@ -107,6 +107,20 @@ if (app.Configuration.GetValue("Database:AutoMigrateAndSeed", true))
 app.UseCors();
 app.UseRateLimiter();
 
+// Demonstração pública: só consultas e o login; as alterações são recusadas.
+var readOnly = app.Configuration.GetValue("Demo:ReadOnly", false);
+if (readOnly)
+{
+    app.Use(async (http, next) =>
+    {
+        var method = http.Request.Method;
+        var safe = HttpMethods.IsGet(method) || HttpMethods.IsHead(method) || HttpMethods.IsOptions(method);
+        if (safe || http.Request.Path.Value is "/api/auth/login" or "/api/auth/mfa") { await next(); return; }
+        http.Response.StatusCode = StatusCodes.Status403Forbidden;
+        await http.Response.WriteAsJsonAsync(new { error = "Ambiente de demonstração somente leitura: alterações estão desativadas.", readOnly = true });
+    });
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -126,12 +140,13 @@ app.MapGet("/api/public/info", async (GovDbContext db, CancellationToken ct) =>
         sistema = SistemaInfo.NomeSistema,
         desenvolvedor = SistemaInfo.Desenvolvedor,
         versao = SistemaInfo.Versao,
-        entidade = entidade?.NomeFantasia ?? "Prefeitura Municipal de Pacajus/CE",
-        cnpj = entidade?.Cnpj ?? "07384407000109",
-        municipio = entidade?.Municipio ?? "Pacajus",
+        entidade = entidade?.NomeFantasia ?? "Prefeitura do Município Exemplo/CE",
+        cnpj = entidade?.Cnpj ?? "00000001000136",
+        municipio = entidade?.Municipio ?? "Município Exemplo",
         uf = entidade?.Uf ?? "CE",
         exercicio = entidade?.ExercicioAtual ?? 2026,
-        ambienteDemo = true
+        ambienteDemo = true,
+        somenteLeitura = readOnly
     });
 }).AllowAnonymous().WithTags("Portal da Transparência (Público)");
 

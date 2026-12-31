@@ -51,13 +51,13 @@ public static class DatabaseSeeder
         // CPFs matematicamente válidos apenas para demonstração
         var demoUsers = new (string Cpf, string Nome, string Email, string Cargo, string Secretaria, string[] Roles)[]
         {
-            ("52998224725", "Administrador Vortex", "admin@pacajus.demo.gov.br", "Administrador de TI", "Secretaria de Administração e Finanças", [GovRoles.Admin]),
-            ("11144477735", "Ana Paula Contadora", "contabilidade@pacajus.demo.gov.br", "Contadora Municipal", "Secretaria de Administração e Finanças", [GovRoles.Contador]),
-            ("39053344705", "Carlos Eduardo Pregoeiro", "licitacao@pacajus.demo.gov.br", "Agente de Contratação", "Comissão de Licitação", [GovRoles.Pregoeiro]),
-            ("15350946056", "Marcos Vinícius Almoxarife", "almoxarifado@pacajus.demo.gov.br", "Chefe de Almoxarifado", "Secretaria de Administração e Finanças", [GovRoles.Almoxarife]),
-            ("71428793860", "Fernanda Lima Patrimônio", "patrimonio@pacajus.demo.gov.br", "Coordenadora de Patrimônio", "Secretaria de Administração e Finanças", [GovRoles.Patrimonio]),
-            ("04579134010", "Roberto Alves Controle Interno", "controle@pacajus.demo.gov.br", "Controlador Geral", "Controladoria Geral do Município", [GovRoles.ControleInterno]),
-            ("86288366757", "Wallison Rodrigues (Demo)", "ordenador@pacajus.demo.gov.br", "Secretário / Ordenador de Despesas", "Secretaria de Administração e Finanças", [GovRoles.OrdenadorDespesa])
+            ("52998224725", "Administrador Vortex", "admin@exemplo.demo", "Administrador de TI", "Secretaria de Administração e Finanças", [GovRoles.Admin]),
+            ("11144477735", "Ana Paula Contadora", "contabilidade@exemplo.demo", "Contadora Municipal", "Secretaria de Administração e Finanças", [GovRoles.Contador]),
+            ("39053344705", "Carlos Eduardo Pregoeiro", "licitacao@exemplo.demo", "Agente de Contratação", "Comissão de Licitação", [GovRoles.Pregoeiro]),
+            ("15350946056", "Marcos Vinícius Almoxarife", "almoxarifado@exemplo.demo", "Chefe de Almoxarifado", "Secretaria de Administração e Finanças", [GovRoles.Almoxarife]),
+            ("71428793860", "Fernanda Lima Patrimônio", "patrimonio@exemplo.demo", "Coordenadora de Patrimônio", "Secretaria de Administração e Finanças", [GovRoles.Patrimonio]),
+            ("04579134010", "Roberto Alves Controle Interno", "controle@exemplo.demo", "Controlador Geral", "Controladoria Geral do Município", [GovRoles.ControleInterno]),
+            ("86288366757", "Ricardo Menezes (Demo)", "ordenador@exemplo.demo", "Secretário / Ordenador de Despesas", "Secretaria de Administração e Finanças", [GovRoles.OrdenadorDespesa])
         };
 
         foreach (var u in demoUsers)
@@ -102,14 +102,14 @@ public static class DatabaseSeeder
         var entidade = new Entidade
         {
             Codigo = "01",
-            RazaoSocial = "PREFEITURA MUNICIPAL DE PACAJUS",
-            NomeFantasia = "Prefeitura de Pacajus/CE (Ambiente de Demonstração)",
-            Cnpj = "07384407000109",
-            Municipio = "Pacajus",
+            RazaoSocial = "PREFEITURA DO MUNICIPIO EXEMPLO",
+            NomeFantasia = "Município Exemplo/CE (demonstração)",
+            Cnpj = "00000001000136",
+            Municipio = "Município Exemplo",
             Uf = "CE",
-            Endereco = "Rua Guarany, nº 600 - Centro/Altos",
-            Cep = "62870-000",
-            CodigoIbge = "2309607",
+            Endereco = "Praça da Matriz, nº 100 - Centro",
+            Cep = "00000-000",
+            CodigoIbge = "2300000",
             ExercicioAtual = 2026
         };
         db.Entidades.Add(entidade);
@@ -121,7 +121,7 @@ public static class DatabaseSeeder
         db.Orgaos.AddRange(orgaoAdmin, orgaoEduc, orgaoSaude, orgaoObras);
 
         db.UnidadesOrcamentarias.AddRange(
-            new UnidadeOrcamentaria { Orgao = orgaoAdmin, Codigo = "1701", Nome = "Secretaria de Administração e Finanças", OrdenadorNome = "Wallison Rodrigues (Demo)" },
+            new UnidadeOrcamentaria { Orgao = orgaoAdmin, Codigo = "1701", Nome = "Secretaria de Administração e Finanças", OrdenadorNome = "Ricardo Menezes (Demo)" },
             new UnidadeOrcamentaria { Orgao = orgaoEduc, Codigo = "0601", Nome = "Fundo Municipal de Educação", OrdenadorNome = "Ordenador Educação (Demo)" },
             new UnidadeOrcamentaria { Orgao = orgaoSaude, Codigo = "0701", Nome = "Fundo Municipal de Saúde", OrdenadorNome = "Ordenador Saúde (Demo)" },
             new UnidadeOrcamentaria { Orgao = orgaoObras, Codigo = "0901", Nome = "Departamento de Obras e Urbanismo", OrdenadorNome = "Ordenador Obras (Demo)" }
@@ -216,13 +216,13 @@ public static class DatabaseSeeder
             new Credor
             {
                 TipoPessoa = TipoPessoa.Juridica,
-                Documento = "45997418000153",
+                Documento = "00000002000180",
                 RazaoSocial = "DISTRIBUIDORA NORDESTE DE SUPRIMENTOS LTDA",
                 NomeFantasia = "Nordeste Suprimentos",
                 Porte = PorteEmpresa.Me,
                 CnaePrincipal = "4647-8/01",
                 Email = "vendas@nordestesuprimentos.demo.com.br",
-                Municipio = "Pacajus",
+                Municipio = "Município Exemplo",
                 Uf = "CE",
                 NumeroCrc = "CRC-2026-0002",
                 ValidadeCrc = new DateOnly(2027, 6, 30)
@@ -230,7 +230,7 @@ public static class DatabaseSeeder
             new Credor
             {
                 TipoPessoa = TipoPessoa.Juridica,
-                Documento = "60701190000104",
+                Documento = "00000003000125",
                 RazaoSocial = "EQUIPAMENTOS HOSPITALARES E ESCOLARES CEARA S/A",
                 NomeFantasia = "Ceará Equipamentos",
                 Porte = PorteEmpresa.Demais,
@@ -245,10 +245,10 @@ public static class DatabaseSeeder
             {
                 TipoPessoa = TipoPessoa.Fisica,
                 Documento = "52998224725",
-                RazaoSocial = "JOAO PAULO CONSULTOR TECNICO (PESSOA FISICA)",
+                RazaoSocial = "MARCOS LIMA CONSULTOR TECNICO (PESSOA FISICA)",
                 Porte = PorteEmpresa.NaoAplicavel,
                 Email = "consultor@demo.com.br",
-                Municipio = "Pacajus",
+                Municipio = "Município Exemplo",
                 Uf = "CE"
             }
         );
@@ -280,7 +280,7 @@ public static class DatabaseSeeder
         var fonteFundeb = await db.FontesRecurso.FirstAsync(f => f.Codigo == "15400000", ct);
         var fonteSus = await db.FontesRecurso.FirstAsync(f => f.Codigo == "16000000", ct);
 
-        // Dotação 0001: exatamente a dotação do DFD/TR do PE 057/2026!
+        // Dotação 0001: exatamente a dotação do DFD/TR do PE 012/2026!
         var dotTic = new DotacaoOrcamentaria
         {
             Exercicio = 2026,
@@ -345,7 +345,7 @@ public static class DatabaseSeeder
             NomeBanco = "Banco do Brasil S/A",
             Agencia = "1290-4",
             NumeroConta = "28410-6",
-            Descricao = "PM Pacajus — Movimento Geral / FPM",
+            Descricao = "Município Exemplo — Movimento Geral / FPM",
             FonteRecursoId = fonteLivre.Id,
             SaldoInicial = 1_450_000.00m,
             SaldoAtual = 1_450_000.00m
@@ -356,7 +356,7 @@ public static class DatabaseSeeder
             NomeBanco = "Caixa Econômica Federal",
             Agencia = "0912",
             NumeroConta = "006.00001420-8",
-            Descricao = "PM Pacajus — FUNDEB Educação",
+            Descricao = "Município Exemplo — FUNDEB Educação",
             FonteRecursoId = fonteFundeb.Id,
             SaldoInicial = 820_000.00m,
             SaldoAtual = 820_000.00m
@@ -374,7 +374,7 @@ public static class DatabaseSeeder
             NumeroControle = 2026000001,
             DataLancamento = new DateOnly(2026, 1, 2),
             EventoCodigo = "LOA_ABERTURA",
-            Historico = "Abertura do Orçamento Geral do Município de Pacajus — LOA 2026",
+            Historico = "Abertura do Orçamento Geral do Município Exemplo — LOA 2026",
             DocumentoSuporte = "LOA-2026",
             SistemaIdentificacao = SistemaInfo.RodapeSiafic,
             Partidas =
@@ -385,7 +385,7 @@ public static class DatabaseSeeder
         });
 
         // Despesas iniciais de demonstração para o Portal da Transparência (1 PJ + 1 PF para evidenciar LGPD)
-        var credorSuprimentos = await db.Credores.FirstAsync(c => c.Documento == "45997418000153", ct);
+        var credorSuprimentos = await db.Credores.FirstAsync(c => c.Documento == "00000002000180", ct);
         var credorPf = await db.Credores.FirstAsync(c => c.TipoPessoa == TipoPessoa.Fisica, ct);
 
         dotConsumo.ValorEmpenhado += 18_450.00m;
@@ -435,14 +435,14 @@ public static class DatabaseSeeder
 
         var dotTic = await db.DotacoesOrcamentarias.FirstAsync(d => d.CodigoReduzido == "0001", ct);
         var credorVortex = await db.Credores.FirstAsync(c => c.Documento == "11222333000181", ct); // EPP
-        var credorGrande = await db.Credores.FirstAsync(c => c.Documento == "60701190000104", ct); // Demais
+        var credorGrande = await db.Credores.FirstAsync(c => c.Documento == "00000003000125", ct); // Demais
 
         var comissao = new ComissaoLicitacao
         {
-            Nome = "Comissão de Contratação — SEAF Pacajus",
-            PortariaNumero = "Portaria nº 266/2026",
-            PresidenteOuPregoeiro = "Léa Mécia Moura Lourenço",
-            EquipeApoio = "Vanessa Alves Silva Soares; Mário Roberto Gomes dos Santos",
+            Nome = "Comissão de Contratação — SEAF",
+            PortariaNumero = "Portaria nº 010/2026",
+            PresidenteOuPregoeiro = "Helena Duarte Figueiredo",
+            EquipeApoio = "Paula Ribeiro Nunes; Otávio Martins Prado",
             VigenciaInicio = new DateOnly(2026, 1, 1),
             VigenciaFim = new DateOnly(2026, 12, 31)
         };
@@ -451,7 +451,7 @@ public static class DatabaseSeeder
         var processo = new ProcessoLicitatorio
         {
             Exercicio = 2026,
-            NumeroProcesso = "PE 057/2026",
+            NumeroProcesso = "PE 012/2026",
             Modalidade = ModalidadeLicitacao.PregaoEletronico,
             Status = StatusProcessoLicitatorio.EmJulgamento,
             Objeto = "Contratação de licença de uso de sistema informatizado integrado (Contabilidade, Licitação, Almoxarifado, Patrimônio e Portal da Transparência) — Lote Único",
@@ -547,17 +547,17 @@ public static class DatabaseSeeder
                 new BemPatrimonial
                 {
                     NumeroTombamento = "PAT-2026-0004",
-                    Descricao = "Paço Municipal — Edifício Sede da Prefeitura de Pacajus",
+                    Descricao = "Paço Municipal — Edifício Sede da Prefeitura do Município Exemplo",
                     Tipo = TipoBemPatrimonial.Imovel,
                     GrupoClasse = "Bens Imóveis — Edificações",
-                    SetorLocalizacao = "Rua Guarany, nº 600 — Centro/Altos",
+                    SetorLocalizacao = "Praça da Matriz, nº 100 — Centro",
                     ResponsavelNome = "Secretaria de Administração e Finanças",
                     DataAquisicao = new DateOnly(2005, 1, 1),
                     ValorAquisicao = 3_800_000.00m,
                     ValorResidual = 3_800_000.00m,
                     VidaUtilMeses = 0,
                     SofreDepreciacao = false,
-                    CoordenadasImovel = "-4.1726, -38.4606"
+                    CoordenadasImovel = "0.0000, 0.0000"
                 }
             );
         }

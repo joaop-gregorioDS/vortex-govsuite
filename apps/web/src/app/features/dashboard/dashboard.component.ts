@@ -14,7 +14,7 @@ import { DashboardResumo, GovApiService } from '../../core/api/gov-api.service';
       <div>
         <h1>Painel de Gestão Municipal</h1>
         <p class="subtitle">
-          {{ resumo()?.entidade ?? 'Prefeitura Municipal de Pacajus/CE' }} • Exercício
+          {{ resumo()?.entidade ?? 'Prefeitura do Município Exemplo/CE' }} • Exercício
           {{ resumo()?.exercicio ?? 2026 }}
         </p>
       </div>
@@ -50,7 +50,7 @@ import { DashboardResumo, GovApiService } from '../../core/api/gov-api.service';
     }
 
     <mat-card class="modules-card">
-      <h2>Ecossistema Integrado — Lote Único (PE 057/2026)</h2>
+      <h2>Ecossistema Integrado — Lote Único (PE 012/2026)</h2>
       <p class="subtitle">
         Fluxo contínuo sem redigitação: Licitação → Contrato → Empenho → Almoxarifado/Patrimônio →
         Liquidação → Pagamento → Portal da Transparência.
