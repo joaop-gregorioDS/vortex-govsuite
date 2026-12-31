@@ -154,7 +154,7 @@ public static class CadastrosEndpoints
                 desenvolvedor = SistemaInfo.Desenvolvedor,
                 versao = SistemaInfo.Versao,
                 rodapeSiafic = SistemaInfo.RodapeSiafic,
-                entidade = entidade?.NomeFantasia ?? "Prefeitura Municipal de Pacajus/CE",
+                entidade = entidade?.NomeFantasia ?? "Prefeitura do Município Exemplo/CE",
                 exercicio = entidade?.ExercicioAtual ?? 2026,
                 contadores = new
                 {

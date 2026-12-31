@@ -57,7 +57,7 @@ import {
         <div class="portal-inner header-inner">
           <div>
             <div class="portal-kicker">Portal da Transparência Pública • Tempo Real</div>
-            <h1>{{ resumo()?.entidade ?? 'Prefeitura Municipal de Pacajus/CE' }}</h1>
+            <h1>{{ resumo()?.entidade ?? 'Prefeitura do Município Exemplo/CE' }}</h1>
             <p>
               Lei nº 12.527/2011 (LAI) • LC nº 131/2009 • Decreto nº 7.185/2010 •
               Proteção de Dados Pessoais (LGPD — CPFs mascarados)
@@ -275,7 +275,7 @@ import {
         @if (resumo(); as r) {
           <footer class="portal-footer">
             <span>{{ r.rodapeSiafic }}</span>
-            <span>Ambiente de Demonstração • Dados fictícios para avaliação do PE 057/2026</span>
+            <span>Ambiente de Demonstração • Dados fictícios</span>
           </footer>
         }
       </main>
@@ -286,11 +286,11 @@ import {
     .portal-page.high-contrast { filter: contrast(1.25); }
     .skip-link { position: absolute; left: -9999px; &:focus { left: 12px; top: 8px; z-index: 100; background: #000; color: #fff; padding: 8px 12px; border-radius: 6px; } }
     .portal-inner { max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
-    .a11y-bar { background: #0b1f3a; color: #e2e8f0; font-size: 0.78rem; padding: 8px 0; }
+    .a11y-bar { background: #4a0418; color: #e2e8f0; font-size: 0.78rem; padding: 8px 0; }
     .a11y-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .a11y-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .a11y-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 6px; padding: 3px 10px; font-size: 0.76rem; cursor: pointer; text-decoration: none; }
-    .portal-header { background: linear-gradient(135deg, #003e7e 0%, #0066a4 60%, #0092b8 100%); color: #fff; padding: 28px 0; }
+    .portal-header { background: var(--vortex-gradient); color: #fff; padding: 28px 0; }
     .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; h1 { margin: 4px 0; font-size: 1.7rem; } p { margin: 0; opacity: 0.92; font-size: 0.86rem; } }
     .portal-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
     .portal-main { padding-top: 24px; padding-bottom: 40px; }

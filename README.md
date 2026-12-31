@@ -1,6 +1,20 @@
 # Vortex GovSuite — ERP de Gestão Pública Municipal
 
-Protótipo funcional de sistema integrado de gestão pública desenvolvido pela **Vortex Tecnologia**, construído com aderência ao Termo de Referência do **Pregão Eletrônico nº 057/2026-PE (Prefeitura Municipal de Pacajus/CE)**.
+Protótipo funcional de sistema integrado de gestão pública desenvolvido pela **Vortex Tecnologia**, construído como prova de conceito a partir do Termo de Referência do **Pregão Eletrônico nº 057/2026-PE (Prefeitura Municipal de Pacajus/CE)**.
+
+> **A demonstração usa um município fictício ("Município Exemplo/CE").** Nomes, CNPJs, valores e documentos são inventados; a aplicação não representa nenhuma prefeitura. Os arquivos em `docs/` registram o edital que orientou a prova de conceito.
+
+O login tem duas etapas: CPF e senha, depois um código de 6 dígitos. O segundo fator é **simulado** (o código aparece na própria tela).
+
+## Publicação na VPS
+
+```bash
+cp deploy/.env.vps.example deploy/.env   # preencha POSTGRES_PASSWORD e JWT_KEY
+docker compose -f deploy/docker-compose.vps.yml --env-file deploy/.env up -d --build
+sudo sh deploy/publicar-govsuite.sh      # Nginx e certificado
+```
+
+Sobe em somente leitura (`READ_ONLY=true`).
 
 ## Arquitetura e Fluxo Integrado
 

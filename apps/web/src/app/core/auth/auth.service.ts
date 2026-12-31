@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs';
-import { LoginResponse, UserProfile } from './auth.models';
+import { LoginResponse, MfaChallenge, UserProfile } from './auth.models';
 
 const TOKEN_KEY = 'vortex_gov_token';
 const USER_KEY = 'vortex_gov_user';
@@ -19,8 +19,14 @@ export class AuthService {
   readonly user = this._user.asReadonly();
   readonly isAuthenticated = computed(() => Boolean(this._token() && this._user()));
 
+  /** Primeira etapa: confere a senha e devolve o desafio do segundo fator. */
   login(cpf: string, password: string) {
-    return this.http.post<LoginResponse>('/api/auth/login', { cpf, password }).pipe(
+    return this.http.post<MfaChallenge>('/api/auth/login', { cpf, password });
+  }
+
+  /** Segunda etapa: confere o código e abre a sessão. */
+  verify(mfaToken: string, code: string) {
+    return this.http.post<LoginResponse>('/api/auth/mfa', { mfaToken, code }).pipe(
       tap((res) => {
         localStorage.setItem(TOKEN_KEY, res.accessToken);
         localStorage.setItem(USER_KEY, JSON.stringify(res.user));

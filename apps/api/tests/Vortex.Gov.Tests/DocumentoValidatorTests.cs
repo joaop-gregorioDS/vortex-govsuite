@@ -17,7 +17,7 @@ public class DocumentoValidatorTests
     }
 
     [Theory]
-    [InlineData("07384407000109", true)] // Prefeitura de Pacajus/CE
+    [InlineData("00000001000136", true)] // Prefeitura de Município Exemplo/CE
     [InlineData("07.384.407/0001-09", true)]
     [InlineData("11222333000181", true)]
     [InlineData("00000000000000", false)]

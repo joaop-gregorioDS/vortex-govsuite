@@ -253,7 +253,7 @@ public static class PrestacaoContasEndpoints
                         new XElement(xbrli + "entity",
                             new XElement(xbrli + "identifier",
                                 new XAttribute("scheme", "http://www.ibge.gov.br"),
-                                entidade?.CodigoIbge ?? "2309607")),
+                                entidade?.CodigoIbge ?? "2300000")),
                         new XElement(xbrli + "period",
                             new XElement(xbrli + "startDate", $"{exercicio}-{mes:D2}-01"),
                             new XElement(xbrli + "endDate", $"{exercicio}-{mes:D2}-{DateTime.DaysInMonth(exercicio, mes):D2}"))),
@@ -273,7 +273,7 @@ public static class PrestacaoContasEndpoints
             );
 
             var xmlBytes = Encoding.UTF8.GetBytes(doc.ToString());
-            return Results.File(xmlBytes, "application/xml; charset=utf-8", $"MSC-{entidade?.CodigoIbge ?? "2309607"}-{exercicio}-{mes:D2}.xbrl");
+            return Results.File(xmlBytes, "application/xml; charset=utf-8", $"MSC-{entidade?.CodigoIbge ?? "2300000"}-{exercicio}-{mes:D2}.xbrl");
         });
 
         // Remessa SIM / TCE-CE (TR 4.4.1 e 4.5.10)
@@ -289,8 +289,8 @@ public static class PrestacaoContasEndpoints
             var payload = new
             {
                 leiaute = "SIM-TCE-CE (Simulado)",
-                codigoMunicipioIbge = entidade?.CodigoIbge ?? "2309607",
-                cnpjEntidade = entidade?.Cnpj ?? "07384407000109",
+                codigoMunicipioIbge = entidade?.CodigoIbge ?? "2300000",
+                cnpjEntidade = entidade?.Cnpj ?? "00000001000136",
                 exercicio,
                 mesReferencia = mes,
                 geradoEm = DateTimeOffset.UtcNow,
@@ -315,7 +315,7 @@ public static class PrestacaoContasEndpoints
             };
 
             var jsonBytes = Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(payload, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
-            return Results.File(jsonBytes, "application/json; charset=utf-8", $"SIM-TCE-CE-Pacajus-{exercicio}-{mes:D2}.json");
+            return Results.File(jsonBytes, "application/json; charset=utf-8", $"SIM-TCE-CE-Municipio-Exemplo-{exercicio}-{mes:D2}.json");
         });
 
         // Integração simulada com Folha de Pagamento via CSV + Críticas TCE/CE (TR 4.4.62 a 4.4.73)

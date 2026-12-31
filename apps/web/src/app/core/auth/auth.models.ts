@@ -9,6 +9,12 @@ export interface UserProfile {
   roles: string[];
 }
 
+export interface MfaChallenge {
+  mfaRequired: boolean;
+  mfaToken: string;
+  demoCode: string;
+}
+
 export interface LoginResponse {
   accessToken: string;
   expiresAt: string;

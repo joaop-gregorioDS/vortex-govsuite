@@ -13,6 +13,10 @@ public static class AuthEndpoints
 {
     public sealed record LoginRequest(string Cpf, string Password);
 
+    public sealed record MfaRequest(string MfaToken, string Code);
+
+    public sealed record MfaChallenge(bool MfaRequired, string MfaToken, string DemoCode);
+
     public sealed record LoginResponse(
         string AccessToken,
         DateTimeOffset ExpiresAt,
@@ -39,6 +43,9 @@ public static class AuthEndpoints
 
     public sealed record ToggleUserStatusRequest(bool Ativo, string? Motivo);
 
+    private static IResult Locked() => Results.Json(
+        new { error = "Conta bloqueada por tentativas inválidas. Tente novamente em alguns minutos." }, statusCode: StatusCodes.Status423Locked);
+
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/auth").WithTags("Autenticação e Acessos (SIAFIC)");
@@ -46,23 +53,50 @@ public static class AuthEndpoints
         group.MapPost("/login", async (
             LoginRequest request,
             UserManager<ApplicationUser> userManager,
-            JwtTokenService jwtService,
-            GovDbContext db,
-            HttpContext httpContext,
-            CancellationToken ct) =>
+            JwtTokenService jwtService) =>
         {
             var cpf = DocumentoValidator.ApenasDigitos(request.Cpf);
             if (!DocumentoValidator.CpfValido(cpf))
                 return Results.BadRequest(new { error = "CPF inválido. O SIAFIC exige autenticação por CPF válido." });
 
-            var user = await userManager.Users.FirstOrDefaultAsync(u => u.Cpf == cpf, ct);
+            var user = await userManager.Users.FirstOrDefaultAsync(u => u.Cpf == cpf);
             if (user is null || !user.Ativo)
                 return Results.Unauthorized();
+            if (await userManager.IsLockedOutAsync(user))
+                return Locked();
 
-            var valid = await userManager.CheckPasswordAsync(user, request.Password);
-            if (!valid)
+            if (!await userManager.CheckPasswordAsync(user, request.Password))
+            {
+                await userManager.AccessFailedAsync(user);
                 return Results.Unauthorized();
+            }
 
+            // Demonstração: não há aplicativo autenticador, então o código atual volta junto para ser mostrado na tela.
+            // As tentativas erradas só zeram depois do código, para que ele não seja adivinhado repetindo a senha.
+            return Results.Ok(new MfaChallenge(true, jwtService.IssueChallenge(user.Id), Totp.Code(jwtService.MfaKey(user.Id), DateTimeOffset.UtcNow)));
+        }).AllowAnonymous();
+
+        group.MapPost("/mfa", async (
+            MfaRequest request,
+            UserManager<ApplicationUser> userManager,
+            JwtTokenService jwtService,
+            GovDbContext db,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var id = await jwtService.ChallengeUserIdAsync(request.MfaToken ?? string.Empty);
+            var user = id is null ? null : await userManager.FindByIdAsync(id.Value.ToString());
+            if (user is null || !user.Ativo)
+                return Results.Json(new { error = "Verificação expirada. Entre novamente." }, statusCode: StatusCodes.Status401Unauthorized);
+            if (await userManager.IsLockedOutAsync(user))
+                return Locked();
+            if (!Totp.Verify(jwtService.MfaKey(user.Id), (request.Code ?? string.Empty).Trim(), DateTimeOffset.UtcNow))
+            {
+                await userManager.AccessFailedAsync(user);
+                return Results.Json(new { error = "Código de verificação inválido." }, statusCode: StatusCodes.Status401Unauthorized);
+            }
+
+            await userManager.ResetAccessFailedCountAsync(user);
             var roles = (await userManager.GetRolesAsync(user)).ToArray();
             var (token, expiresAt) = jwtService.GenerateToken(user, roles);
 

@@ -37,9 +37,9 @@ public static class TransparenciaEndpoints
 
             return Results.Ok(new
             {
-                entidade = entidade?.NomeFantasia ?? "Prefeitura Municipal de Pacajus/CE",
-                cnpj = entidade?.Cnpj ?? "07384407000109",
-                municipio = entidade?.Municipio ?? "Pacajus",
+                entidade = entidade?.NomeFantasia ?? "Prefeitura do Município Exemplo/CE",
+                cnpj = entidade?.Cnpj ?? "00000001000136",
+                municipio = entidade?.Municipio ?? "Município Exemplo",
                 uf = entidade?.Uf ?? "CE",
                 exercicio,
                 atualizadoEm = DateTimeOffset.UtcNow,

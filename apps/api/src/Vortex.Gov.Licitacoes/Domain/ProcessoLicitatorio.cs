@@ -37,7 +37,7 @@ public sealed class ComissaoLicitacao : Entity, ISoftDeletable
 public sealed class ProcessoLicitatorio : Entity
 {
     public int Exercicio { get; set; } = 2026;
-    public required string NumeroProcesso { get; set; } // ex: "PE 057/2026"
+    public required string NumeroProcesso { get; set; } // ex: "PE 012/2026"
     public ModalidadeLicitacao Modalidade { get; set; } = ModalidadeLicitacao.PregaoEletronico;
     public StatusProcessoLicitatorio Status { get; set; } = StatusProcessoLicitatorio.Planejamento;
     public required string Objeto { get; set; }

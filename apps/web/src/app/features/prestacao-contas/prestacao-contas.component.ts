@@ -31,11 +31,11 @@ import { MatTabsModule } from '@angular/material/tabs';
         </p>
       </div>
       <div class="btn-row">
-        <button mat-flat-button (click)="baixarArquivo('/api/prestacao-contas/msc-xbrl', 'MSC-Pacajus-2026-12.xbrl')">
+        <button mat-flat-button (click)="baixarArquivo('/api/prestacao-contas/msc-xbrl', 'MSC-Municipio-Exemplo-2026-12.xbrl')">
           <mat-icon>code</mat-icon>
           Exportar MSC (.xbrl)
         </button>
-        <button mat-stroked-button (click)="baixarArquivo('/api/prestacao-contas/sim-tce', 'SIM-TCE-CE-Pacajus-2026-12.json')">
+        <button mat-stroked-button (click)="baixarArquivo('/api/prestacao-contas/sim-tce', 'SIM-TCE-CE-Municipio-Exemplo-2026-12.json')">
           <mat-icon>download</mat-icon>
           Remessa SIM / TCE-CE
         </button>

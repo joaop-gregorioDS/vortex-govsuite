@@ -155,7 +155,7 @@ import { CredorDto, GovApiService } from '../../core/api/gov-api.service';
 
               <mat-form-field appearance="outline">
                 <mat-label>Processo Licitatório (opcional)</mat-label>
-                <input matInput [(ngModel)]="empenhoForm.numeroProcessoLicitatorio" placeholder="PE 057/2026" />
+                <input matInput [(ngModel)]="empenhoForm.numeroProcessoLicitatorio" placeholder="PE 012/2026" />
               </mat-form-field>
 
               <mat-form-field appearance="outline" class="span-2">
@@ -496,8 +496,8 @@ export class ContabilidadeComponent implements OnInit {
     tipo: 1,
     dataEmpenho: this.hoje,
     valor: 10002.52,
-    historico: 'Licença mensal de uso do sistema integrado de gestão pública (PE 057/2026)',
-    numeroProcessoLicitatorio: 'PE 057/2026',
+    historico: 'Licença mensal de uso do sistema integrado de gestão pública (PE 012/2026)',
+    numeroProcessoLicitatorio: 'PE 012/2026',
     modalidadeLicitacao: 'Pregão Eletrônico',
   };
 
@@ -650,7 +650,7 @@ export class ContabilidadeComponent implements OnInit {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `balancete-pacajus-${b.exercicio}.csv`;
+    a.download = `balancete-municipio-exemplo-${b.exercicio}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
